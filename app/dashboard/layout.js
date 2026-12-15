@@ -1,11 +1,13 @@
 // app/dashboard/layout.js
 import RoleGuard from "@/components/common/RoleGuard";
+import DashboardShell from "@/components/dashboard/DashboardShell";
 
-// Every page under /dashboard needs a logged-in user. The sidebar is added in the dashboard stage.
+// Every page under /dashboard needs a logged-in user.
+// RoleGuard waits for the session first, so reloading a dashboard page never sends you to login.
 export default function DashboardLayout({ children }) {
   return (
     <RoleGuard>
-      <div className="mx-auto max-w-7xl px-4 py-8">{children}</div>
+      <DashboardShell>{children}</DashboardShell>
     </RoleGuard>
   );
 }
