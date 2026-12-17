@@ -44,13 +44,23 @@ export default function EquipmentForm({ initial, submitLabel, onSubmit }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!file && !form.image) return toast.error("Please choose an equipment image");
+    if (!file && !form.image) return toast.error("Please choose an image or paste an image URL");
 
     try {
       setSaving(true);
-      // 1) upload the new photo to imgbb (skipped when the owner keeps the old photo)
-      const image = file ? await uploadImage(file) : form.image;
-      // 2) hand the finished data to the page
+
+      // Try imgbb first. If imgbb fails but the owner pasted a link, use the link instead.
+      let image = form.image;
+      if (file) {
+        try {
+          image = await uploadImage(file);
+        } catch (err) {
+          if (!form.image) throw err; // no fallback link, so show the real error
+          toast("imgbb failed, using the image link instead");
+        }
+      }
+
+      // Hand the finished data to the page (it sends POST or PATCH)
       await onSubmit({ ...form, image });
     } catch (err) {
       toast.error(err.response?.data?.message || err.message || "Something went wrong");
@@ -119,10 +129,21 @@ export default function EquipmentForm({ initial, submitLabel, onSubmit }) {
         <input name="model" required value={form.model} onChange={change} className={input} />
       </label>
 
-      {/* Image: uploaded to imgbb */}
+      {/* Image: uploaded to imgbb, or a pasted link as a backup */}
       <div className="md:col-span-2">
         <span className="label-text mb-1 block">Equipment image</span>
         <input type="file" accept="image/*" onChange={pickFile} className="file-input file-input-bordered w-full" />
+
+        {/* Fallback: paste a direct image link (works even when imgbb is down) */}
+        <input
+          name="image"
+          type="url"
+          value={form.image}
+          onChange={change}
+          placeholder="Or paste an image URL (https://...)"
+          className="input input-bordered mt-2 w-full"
+        />
+
         {(preview || form.image) && (
           <SafeImage src={preview || form.image} alt="Preview" className="mt-3 h-40 w-full max-w-xs rounded-lg object-cover" />
         )}
