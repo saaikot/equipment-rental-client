@@ -75,7 +75,7 @@ export default function Navbar() {
           {isPending ? (
             <span className="loading loading-spinner loading-sm"></span>
           ) : session ? (
-            // Logged in: avatar dropdown with Dashboard and Logout
+            // Logged in: avatar dropdown with Dashboard, Profile and Logout
             <div className="dropdown dropdown-end">
               <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
                 <SafeImage
@@ -91,6 +91,9 @@ export default function Navbar() {
                 </li>
                 <li>
                   <Link href="/dashboard">Dashboard</Link>
+                </li>
+                <li>
+                  <Link href="/dashboard/profile">Profile</Link>
                 </li>
                 <li>
                   <button onClick={handleLogout}>Logout</button>
