@@ -1,18 +1,17 @@
 /* app/globals.css */
 @import "tailwindcss";
 
-/* DaisyUI gives ready-made components (btn, card, modal, table...) and light/dark themes */
 @plugin "daisyui" {
   themes: light --default, dark --prefersdark;
 }
 
-/* Our own brand colors. Change these values to make the design truly yours. */
+/* Brand colors. Change the values here to restyle the whole site. */
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
-  --color-primary: #f97316;          /* main brand color (orange) */
-  --color-primary-content: #ffffff;  /* text on top of primary */
-  --color-secondary: #0b1f3a;        /* deep navy */
+  --color-primary: #4338ca;          /* main brand color (indigo) */
+  --color-primary-content: #ffffff;
+  --color-secondary: #0b1f3a;        /* deep navy: banner and footer */
   --color-secondary-content: #ffffff;
   --color-base-100: #ffffff;
   --color-base-200: #f1f5f9;
@@ -21,9 +20,10 @@
 
 @plugin "daisyui/theme" {
   name: "dark";
-  --color-primary: #fb923c;
+  --color-primary: #818cf8;
   --color-primary-content: #0b1f3a;
-  --color-secondary: #38bdf8;
+  --color-secondary: #0b1f3a;        /* same navy in dark mode, so the footer never changes colour */
+  --color-secondary-content: #ffffff;
   --color-base-100: #0f172a;
   --color-base-200: #111c33;
   --color-base-300: #1e293b;
